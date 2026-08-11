@@ -1,0 +1,24 @@
+[package]
+name = "aqua-studio"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "An htmx workbench over aqua-rs-sdk-core: identities, trees, templates, disclosure, export, and registry import."
+
+[dependencies]
+aqua-rs-sdk-core = { version = "0.1", features = ["native"] }
+aqua-template-registry = { version = "0.1", default-features = false, features = ["client"] }
+
+axum = { version = "0.8", features = ["multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tower-http = { version = "0.6", features = ["trace"] }
+
+maud = { version = "0.27", features = ["axum"] }
+serde = { version = "1", features = ["derive"] }
+serde_html_form = "0.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+hex = "0.4"
+rand = "0.8"
+tempfile = "3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
